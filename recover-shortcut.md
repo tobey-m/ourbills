@@ -1,0 +1,8 @@
+# Recover Bills (prototype)
+Open a shared book, then Home > Recover Bills. This does not change the DB. Paste text exported by the existing Scanner (one OCR result per ===BILL=== delimiter). Review each candidate with the normal entry form. There is no automatic posting.
+
+The Scan button invokes the installed iOS shortcut named **OurBills Scanner** with Shortcut Input text formatted as `YYYY-MM-DD|YYYY-MM-DD|minimum` (start, inclusive end, minimum THB). To filter photos before OCR, split Shortcut Input on |, interpret the first two values as dates, add one Find Photos action with both bank albums in Any mode, followed by a second Find Photos filtering the first result using both date bounds (All mode, inclusive end via next-day exclusive). Limit off only after this second filter works. Until this input wiring is tested, use the existing limit or run a narrow photo scan manually. Shortcut retains existing Repeat/Extract Text/Combine steps. End with Share > Copy or Copy to Clipboard; return to the PWA and use Paste. Actual iOS PWA switching and Shortcuts variable handling require device validation; do not automatically scan the whole library.
+
+The parser processes only OCR text on the device. Raw text is cleared after parsing; only the reviewed merchant, date, amount, user-selected shares, and a non-reversible truncated SHA-256 transaction reference marker are saved by the existing entry form. Existing non-imported expenses get an amount/date duplicate warning, not automatic exclusion. Uncertain dates require manual confirmation; wrong or ambiguous OCR results may need editing. No personal receipt samples are included in this public repository.
+
+Run `node tests/test-recover.mjs` and `node --check shared.js`.
